@@ -41,7 +41,8 @@ def evaluate(model, loader, criterion, device):
     return total_loss / len(loader.dataset), all_labels, all_probs
 
 def fit(model, train_loader, validation_loader, criterion, optimizer, device, epochs, save_path, patience = 5):
-    """Train the model and save the version with the best validation AUC."""
+    """Train the model, save the version with the best validation AUC
+    and stop early when it no longer improves."""
     history = []
     best_auc = 0
     epochs_without_improvement = 0
@@ -63,6 +64,8 @@ def fit(model, train_loader, validation_loader, criterion, optimizer, device, ep
             if epochs_without_improvement >= patience:
                 print(f"Early stopping at epoch {epoch}")
                 break
+        if epoch == epochs:
+            print("Reached maximum epoch")
 
     return pd.DataFrame(history)
 
