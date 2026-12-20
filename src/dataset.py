@@ -20,17 +20,23 @@ def create_table(path):
   return pd.DataFrame(rows, columns=["path", "class"])
 
 
-def add_groups(df, threshold=0.93):
-    """Give duplicate images the same group number."""
-    df = df.copy()
+def compute_similarity(df):
+    """Return the similarity between every pair of images (1 = identical)."""
     thumbs = []
     for img_path in df["path"]:
         img = Image.open(img_path)
         small = img.convert("L").resize((64, 64))
         thumbs.append(np.array(small).flatten())
-    corr = np.corrcoef(thumbs)
-    _, df["group"] = connected_components(corr >= threshold, directed=False)
+    return np.corrcoef(thumbs)
+
+
+def add_groups(df, threshold=0.93):
+    """Give duplicate images the same group number."""
+    df = df.copy()
+    similarity = compute_similarity(df)
+    _, df["group"] = connected_components(similarity >= threshold, directed=False)
     return df
+
 
 def remove_conflicts(df):
     """Remove groups that contain both classes."""
