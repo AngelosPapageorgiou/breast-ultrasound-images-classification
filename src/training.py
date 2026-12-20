@@ -56,6 +56,7 @@ def fit(model, train_loader, validation_loader, criterion, optimizer, device, ep
 
         if val_auc > best_auc:
             best_auc = val_auc
+            epochs_without_improvement = 0
             torch.save(model.state_dict(), save_path)
         else:
             epochs_without_improvement += 1
