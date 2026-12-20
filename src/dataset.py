@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 from scipy.sparse.csgraph import connected_components
+from sklearn.model_selection import train_test_split
 
 def create_table(path):
   """Return a table with the path and class of each image, excluding masks."""
