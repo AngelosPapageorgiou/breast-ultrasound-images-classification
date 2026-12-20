@@ -71,15 +71,6 @@ In these validation examples ResNet18 focuses on the lesion, with or without mea
     └── gradcam.py       # Grad-CAM heatmaps
 ```
 
-## How to run
-
-1. Open `cnn_project.ipynb` in a new Kaggle notebook.
-2. Add the BUSI dataset linked above as input.
-3. Turn on the GPU and internet access in the notebook settings.
-4. Run all cells. The first cell downloads the code in `src/` from this repository.
-
-Training again gives slightly different numbers from the table above.
-
 ## References
 
 - Al-Dhabyani W., Gomaa M., Khaled H., Fahmy A. (2020). Dataset of breast ultrasound images. *Data in Brief*, 28, 104863. https://doi.org/10.1016/j.dib.2019.104863
