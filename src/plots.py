@@ -34,6 +34,20 @@ def show_similar_pairs(df, similarity, levels=(0.87, 0.90, 0.93, 0.95, 0.97)):
             ax.axis("off")
     plt.show()
 
+def show_conflicts(df, similarity, threshold=0.93, n=4):
+    """Show n pairs of duplicate images that have different classes."""
+    pairs = np.argwhere(np.triu(similarity, k=1) >= threshold)
+    conflicts = [(i, j) for i, j in pairs if df["class"][i] != df["class"][j]]
+
+    fig, axes = plt.subplots(2, n, figsize=(4 * n, 7), layout="constrained")
+    fig.suptitle(f"Duplicate pairs with different labels: {len(conflicts)}", fontsize=20)
+    for column, (i, j) in enumerate(conflicts[:n]):
+        for ax, k in zip(axes[:, column], [i, j]):
+            ax.imshow(Image.open(df["path"][k]))
+            ax.set_title(f"{df['class'][k]} - image {k}")
+            ax.axis("off")
+    plt.show()
+
 def plot_history(history):
     """Plot the losses and the validation AUC, and return the best epoch."""
     history.plot(x="epoch", y=["train_loss", "val_loss"])
