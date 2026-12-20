@@ -1,7 +1,5 @@
 import os 
 import pandas as pd
-from PIL import Image
-import matplotlib.pyplot as plt
 
 def create_table(path):
   rows = []
