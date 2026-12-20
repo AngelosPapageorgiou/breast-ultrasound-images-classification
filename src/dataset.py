@@ -1,5 +1,8 @@
 import os 
+import numpy as np
 import pandas as pd
+from PIL import Image
+from scipy.sparse.csgraph import connected_components
 
 def create_table(path):
   """Return a table with the path and class of each image, excluding masks."""
