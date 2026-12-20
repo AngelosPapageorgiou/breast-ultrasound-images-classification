@@ -1,6 +1,6 @@
 import torch
 from torch import nn
-from torchvision.models import resnet18, ResNet18_Weights
+from torchvision.models import resnet18, ResNet18_Weights,inception_v3, Inception_V3_Weights
 
 class SimpleCNN(nn.Module):
     """A small CNN with three convolution blocks."""
@@ -42,4 +42,14 @@ def get_resnet18():
         nn.Dropout(0.5),
         nn.Linear(model.fc.in_features, 2),
     )    
+    return model
+
+def get_inception_v3():
+    """Return a pretrained Inception v3 with a new output layer for our classes."""
+    model = inception_v3(weights=Inception_V3_Weights.DEFAULT)
+    # remove the extra output that is only used during training
+    model.aux_logits = False
+    model.AuxLogits = None
+
+    model.fc = nn.Linear(model.fc.in_features, 2)
     return model
