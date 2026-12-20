@@ -62,7 +62,7 @@ In these validation examples ResNet18 focuses on the lesion, with or without mea
 ## Project structure
 
 ```
-├── cnn_project.ipynb    # full analysis with results
+├── BUSI.ipynb    # full analysis with results
 ├── images/              # figures used in this README
 └── src/
     ├── dataset.py       # loading, duplicates, splitting, transforms
