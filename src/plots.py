@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 from PIL import Image
+import numpy as np
 from sklearn.metrics import ConfusionMatrixDisplay
 import math
 
@@ -18,6 +19,20 @@ def show_samples(df, n):
 
     plt.show()
 
+def show_similar_pairs(df, similarity, levels=(0.87, 0.90, 0.93, 0.95, 0.97)):
+    """Show the two image pairs closest to each similarity level."""
+    pairs = np.argwhere(np.triu(similarity, k=1) >= 0.85)
+    scores = np.array([similarity[i, j] for i, j in pairs])
+
+    fig, axes = plt.subplots(len(levels), 4, figsize=(16, 18), layout="constrained")
+    for row, level in enumerate(levels):
+        nearest = np.argsort(abs(scores - level))[:2]
+        images = pairs[nearest].flatten()
+        for ax, k in zip(axes[row], images):
+            ax.imshow(Image.open(df["path"][k]))
+            ax.set_title(f"similarity {level:.2f} - image {k}")
+            ax.axis("off")
+    plt.show()
 
 def plot_history(history):
     """Plot the losses and the validation AUC, and return the best epoch."""
