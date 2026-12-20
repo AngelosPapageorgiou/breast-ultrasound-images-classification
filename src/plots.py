@@ -37,4 +37,4 @@ def plot_confusion_matrix(labels, probs, title, threshold=0.5):
         labels, preds, display_labels=["benign", "malignant"], colorbar=False
     )
     plt.title(title)
-    plt.show(cmap = "bone")
+    plt.show()
