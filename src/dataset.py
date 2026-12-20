@@ -12,3 +12,22 @@ def create_table(path):
               rows.append((img_path,name))
   
   return pd.DataFrame(rows, columns=["path", "class"])
+
+
+def add_groups(df, threshold=0.93):
+    """Give duplicate images the same group number."""
+    df = df.copy()
+    thumbs = []
+    for img_path in df["path"]:
+        img = Image.open(img_path)
+        small = img.convert("L").resize((64, 64))
+        thumbs.append(np.array(small).flatten())
+    corr = np.corrcoef(thumbs)
+    _, df["group"] = connected_components(corr >= threshold, directed=False)
+    return df
+
+def remove_conflicts(df):
+    """Remove groups that contain both classes."""
+    n_classes = df.groupby("group")["class"].nunique()
+    bad_groups = n_classes[n_classes > 1].index
+    return df[~df["group"].isin(bad_groups)].reset_index(drop=True)
