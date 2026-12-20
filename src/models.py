@@ -1,6 +1,6 @@
 import torch
 from torch import nn
-
+from torchvision.models import resnet18, ResNet18_Weights
 
 class SimpleCNN(nn.Module):
     """A small CNN with three convolution blocks."""
@@ -34,3 +34,9 @@ class SimpleCNN(nn.Module):
     def forward(self, x):
         x = self.features(x)
         return self.classifier(x)
+
+def get_resnet18():
+    """Return a pretrained ResNet18 with a new output layer for our classes."""
+    model = resnet18(weights=ResNet18_Weights.DEFAULT)
+    model.fc = nn.Linear(model.fc.in_features, 2)
+    return model
