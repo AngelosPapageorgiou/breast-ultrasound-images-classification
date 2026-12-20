@@ -56,6 +56,11 @@ def fit(model, train_loader, validation_loader, criterion, optimizer, device, ep
         if val_auc > best_auc:
             best_auc = val_auc
             torch.save(model.state_dict(), save_path)
+        else:
+            epochs_without_improvement += 1
+            if epochs_without_improvement >= patience:
+                print(f"Early stopping at epoch {epoch}")
+                break
 
     return pd.DataFrame(history)
 
