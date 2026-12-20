@@ -1,6 +1,6 @@
 import pandas as pd
 import torch
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import roc_auc_score,confusion_matrix
 
 def train_one_epoch(model, loader, criterion, optimizer, device):
     """Train for one epoch and return the average loss."""
@@ -69,3 +69,15 @@ def fit(model, train_loader, validation_loader, criterion, optimizer, device, ep
 
     return pd.DataFrame(history)
 
+
+
+def get_metrics(labels, probs, threshold=0.5):
+    """Return AUC, sensitivity, specificity and accuracy."""
+    preds = [1 if p >= threshold else 0 for p in probs]
+    tn, fp, fn, tp = confusion_matrix(labels, preds).ravel()
+    return {
+        "AUC": roc_auc_score(labels, probs),
+        "sensitivity": tp / (tp + fn),
+        "specificity": tn / (tn + fp),
+        "accuracy": (tp + tn) / len(labels),
+    }
