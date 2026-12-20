@@ -24,10 +24,12 @@ class SimpleCNN(nn.Module):
             nn.MaxPool2d(2)
         )
         self.classifier = nn.Sequential(
-            nn.AdaptiveAvgPool2d(1),
-            nn.Flatten(),
-            nn.Linear(64, 2),
-        )
+        nn.AdaptiveAvgPool2d(1),
+        nn.Flatten(),
+        nn.Linear(64, 32),
+        nn.ReLU(),
+        nn.Linear(32, 2),
+    )
 
     def forward(self, x):
         x = self.features(x)
