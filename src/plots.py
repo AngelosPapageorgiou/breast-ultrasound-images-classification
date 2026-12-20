@@ -1,3 +1,6 @@
+import matplotlib.pyplot as plt
+from PIL import Image
+
 def show_samples(df, n):
     fig, axes = plt.subplots(2, n, figsize=(15, 6))
     for row, name in enumerate(["benign", "malignant"]):
