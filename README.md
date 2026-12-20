@@ -16,7 +16,8 @@ Test set: 129 images (82 benign, 47 malignant).
 | Ensemble (ResNet18 + Inception v3) | 0.968 | 0.915 | 0.927 | 0.922 |
 
 - **Sensitivity** is the share of cancers that were found. **Specificity** is the share of benign tumors that were recognized as benign.
-- **ResNet18 is the main model.** It was chosen on the validation set, where it missed no cancers and had the fewest false alarms of the pretrained models.
+- **ResNet18 (in bold) is the main model.** It was chosen on the validation set, where it missed no cancers and had the fewest false alarms of the pretrained models.
+- **The ensemble did best on the test set.** It averages the probabilities of ResNet18 and Inception v3, and it found 3 more cancers than ResNet18 with the same number of false alarms. The AUC is the same and the difference is only 3 images, so it is promising but not conclusive. We did not switch to it, because that would mean choosing a model based on the test set.
 - **Transfer learning made the biggest difference.** The small CNN missed about half of the cancers.
 
 ## Data
