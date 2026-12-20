@@ -1,9 +1,10 @@
 import os 
 import numpy as np
 import pandas as pd
-from PIL import Image
+from PIL import Image, Image0ps
 from scipy.sparse.csgraph import connected_components
 from sklearn.model_selection import train_test_split
+from torch.utils.data import Dataset
 
 def create_table(path):
   """Return a table with the path and class of each image, excluding masks."""
@@ -48,3 +49,22 @@ def split_data(df, test_size=0.2, seed=42):
     df_second = df[df["group"].isin(second["group"])].reset_index(drop=True)
     return df_first, df_second
 
+from torch.utils.data import Dataset
+
+
+class BreastDataset(Dataset):
+    """Return each image with its label (0 = benign, 1 = malignant)."""
+
+    def __init__(self, df, transform):
+        self.df = df
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.df)                      # number of images
+
+    def __getitem__(self, index):
+        img = Image.open(self.df["path"][index]).convert("RGB")
+        img = ImageOps.pad(img, (224, 224))
+        img = self.transform(img)
+        label = 1 if self.df["class"][index] == "malignant" else 0                    # 1 if malignant, else 0
+        return img, label
