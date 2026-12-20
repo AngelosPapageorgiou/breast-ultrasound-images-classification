@@ -2,7 +2,7 @@
 
 An introductory deep learning project in PyTorch. Given a breast ultrasound image, the model predicts whether the tumor is benign or malignant.
 
-> Educational project. Not intended for clinical use.
+**Educational project. Not intended for clinical use**
 
 ## Results
 
