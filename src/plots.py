@@ -16,3 +16,12 @@ def show_samples(df, n):
             ax.axis("off")
 
     plt.show()
+
+
+def plot_history(history):
+    """Plot the losses and the validation AUC, and return the best epoch."""
+    history.plot(x="epoch", y=["train_loss", "val_loss"])
+    history.plot(x="epoch", y="val_auc")
+    plt.show()
+
+    return history.loc[history["val_auc"].idxmax()]
