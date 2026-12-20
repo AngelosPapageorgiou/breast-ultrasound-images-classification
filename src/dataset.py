@@ -34,3 +34,16 @@ def remove_conflicts(df):
     n_classes = df.groupby("group")["class"].nunique()
     bad_groups = n_classes[n_classes > 1].index
     return df[~df["group"].isin(bad_groups)].reset_index(drop=True)
+
+def split_data(df, test_size=0.2, seed=42):
+    """Split a table into two parts, keeping groups together."""
+    # one row per group
+    groups = df.groupby("group", as_index=False)["class"].first()
+    first, second = train_test_split(
+        groups, test_size=test_size, stratify=groups["class"], random_state=seed
+    )
+    # go back from groups to images
+    df_first = df[df["group"].isin(first["group"])].reset_index(drop=True)
+    df_second = df[df["group"].isin(second["group"])].reset_index(drop=True)
+    return df_first, df_second
+
