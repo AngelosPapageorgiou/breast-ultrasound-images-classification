@@ -1,4 +1,4 @@
-# Breast Ultrasound Classification: Benign or Malignant?
+# Breast Ultrasound Classification
 
 An introductory deep learning project in PyTorch. Given a breast ultrasound image, the model predicts whether the tumor is benign or malignant.
 
