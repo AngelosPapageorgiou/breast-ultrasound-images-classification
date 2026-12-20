@@ -12,7 +12,7 @@ def create_table(path):
   rows = []
   for name in ["benign", "malignant"]:
       folder = os.path.join(path, name)
-      for file in os.listdir(folder):
+      for file in sorted(os.listdir(folder)):
           if "mask" not in file:
               img_path = os.path.join(folder,file)
               rows.append((img_path,name))
