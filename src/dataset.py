@@ -1,3 +1,6 @@
+import os 
+import pandas as pd
+
 def create_table(path):
   rows = []
   for name in ["benign", "malignant"]:
