@@ -1,7 +1,7 @@
 import os 
 import numpy as np
 import pandas as pd
-from PIL import Image, Image0ps
+from PIL import Image, ImageOps
 from scipy.sparse.csgraph import connected_components
 from sklearn.model_selection import train_test_split
 from torch.utils.data import Dataset
