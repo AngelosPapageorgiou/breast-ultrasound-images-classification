@@ -52,3 +52,17 @@ def show_grad_cam(model, layer, dataset, indices):
         axes[1, column].imshow(heatmap, cmap="jet", alpha=0.4)
 
     plt.show()
+
+def lesion_hit_rate(model, layer, dataset):
+    """Return how often the hottest point is inside the lesion, and the rate expected by chance."""
+    device = next(model.parameters()).device
+    hits, areas = [], []
+
+    for index in dataset.df.index[dataset.df["class"] == "malignant"]:
+        mask = load_mask(dataset.df["path"][index])
+        heatmap = grad_cam(model, layer, dataset[index][0].to(device))
+        hottest = np.unravel_index(heatmap.argmax(), heatmap.shape)
+        hits.append(mask[hottest])
+        areas.append(mask.mean())
+
+    return np.mean(hits), np.mean(areas)
