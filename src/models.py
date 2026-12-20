@@ -38,5 +38,8 @@ class SimpleCNN(nn.Module):
 def get_resnet18():
     """Return a pretrained ResNet18 with a new output layer for our classes."""
     model = resnet18(weights=ResNet18_Weights.DEFAULT)
-    model.fc = nn.Linear(model.fc.in_features, 2)
+    model.fc = nn.Sequential(
+        nn.Dropout(0.5),
+        nn.Linear(model.fc.in_features, 2),
+    )    
     return model
