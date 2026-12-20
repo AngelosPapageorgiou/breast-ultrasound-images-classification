@@ -40,7 +40,7 @@ def evaluate(model, loader, criterion, device):
 
     return total_loss / len(loader.dataset), all_labels, all_probs
 
-def fit(model, train_loader, validation_loader, criterion, optimizer, device, epochs, save_path, patience = 5):
+def fit(model, train_loader, validation_loader, criterion, optimizer, device, epochs, save_path, patience = 10):
     """Train the model, save the version with the best validation AUC
     and stop early when it no longer improves."""
     history = []
