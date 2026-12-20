@@ -5,6 +5,7 @@ from PIL import Image, ImageOps
 from scipy.sparse.csgraph import connected_components
 from sklearn.model_selection import train_test_split
 from torch.utils.data import Dataset
+from torchvision import transforms
 
 def create_table(path):
   """Return a table with the path and class of each image, excluding masks."""
@@ -60,11 +61,35 @@ class BreastDataset(Dataset):
         self.transform = transform
 
     def __len__(self):
-        return len(self.df)                      # number of images
+        return len(self.df) 
 
     def __getitem__(self, index):
         img = Image.open(self.df["path"][index]).convert("RGB")
         img = ImageOps.pad(img, (224, 224))
         img = self.transform(img)
-        label = 1 if self.df["class"][index] == "malignant" else 0                    # 1 if malignant, else 0
+        label = 1 if self.df["class"][index] == "malignant" else 0
         return img, label
+
+
+def get_transforms():
+    """Return the transforms for training and for evaluation."""
+    mean = [0.485, 0.456, 0.406]
+    std = [0.229, 0.224, 0.225]
+    
+    train_transform = transforms.Compose([
+        transforms.Grayscale(num_output_channels=3),
+        transforms.RandomHorizontalFlip(),
+        transforms.RandomAffine(degrees=10, translate=(0.1, 0.1), scale=(0.9, 1.1)),
+        transforms.ColorJitter(brightness=0.2, contrast=0.2),
+        transforms.ToTensor(),
+        transforms.Normalize(mean=mean, std=std),
+    ])
+    
+    # no augmentation for validation and test
+    eval_transform = transforms.Compose([
+        transforms.Grayscale(num_output_channels=3),
+        transforms.ToTensor(),
+        transforms.Normalize(mean=mean, std=std),
+    ])
+
+    return train_transform, eval_transform
