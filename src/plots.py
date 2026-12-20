@@ -1,5 +1,7 @@
 import matplotlib.pyplot as plt
 from PIL import Image
+from sklearn.metrics import ConfusionMatrixDisplay
+
 
 
 def show_samples(df, n):
@@ -25,3 +27,14 @@ def plot_history(history):
     plt.show()
 
     return history.loc[history["val_auc"].idxmax()]
+
+
+
+def plot_confusion_matrix(labels, probs, title, threshold=0.5):
+    """Plot the confusion matrix for the given malignant probabilities."""
+    preds = [1 if p >= threshold else 0 for p in probs]
+    ConfusionMatrixDisplay.from_predictions(
+        labels, preds, display_labels=["benign", "malignant"], colorbar=False
+    )
+    plt.title(title)
+    plt.show()
