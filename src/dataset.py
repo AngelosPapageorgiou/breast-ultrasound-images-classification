@@ -2,6 +2,7 @@ import os
 import pandas as pd
 
 def create_table(path):
+  """Return a table with the path and class of each image, excluding masks."""
   rows = []
   for name in ["benign", "malignant"]:
       folder = os.path.join(path, name)
