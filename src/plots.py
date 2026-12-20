@@ -1,8 +1,7 @@
 import matplotlib.pyplot as plt
 from PIL import Image
 from sklearn.metrics import ConfusionMatrixDisplay
-
-
+import math
 
 def show_samples(df, n):
     """Show n random images from each class."""
@@ -37,4 +36,27 @@ def plot_confusion_matrix(labels, probs, title, threshold=0.5):
         labels, preds, display_labels=["benign", "malignant"], colorbar=False
     )
     plt.title(title)
+    plt.show()
+
+def show_missed_cancers(df, probs, title, threshold=0.5):
+    """Show every malignant image that the model classified as benign."""
+    df = df.copy()
+    df["prob"] = probs
+    missed = df[(df["class"] == "malignant") & (df["prob"] < threshold)]
+    missed = missed.sort_values("prob")
+
+    if missed.empty:
+        print(f"{title}: no missed cancers")
+        return
+
+    rows = math.ceil(len(missed) / 4)
+    fig = plt.figure(figsize=(20, 5 * rows), layout="constrained")
+    fig.suptitle(f"{title} - missed cancers: {len(missed)}", fontsize=24)
+
+    for position, (index, row) in enumerate(missed.iterrows(), start=1):
+        ax = fig.add_subplot(rows, 4, position)
+        ax.imshow(Image.open(row["path"]))
+        ax.set_title(f"image {index}, malignant prob. {row['prob']:.2f}", fontsize=16)
+        ax.axis("off")
+
     plt.show()
