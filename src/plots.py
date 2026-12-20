@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 from PIL import Image
 
 
-def show_samples(df, n=4):
+def show_samples(df, n):
     """Show n random images from each class."""
     fig = plt.figure(figsize=(5 * n, 9), layout="constrained")
     top, bottom = fig.subfigures(2, 1)
