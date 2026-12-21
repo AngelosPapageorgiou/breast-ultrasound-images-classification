@@ -47,7 +47,6 @@ def get_resnet18():
 def get_inception_v3():
     """Return a pretrained Inception v3 with a new output layer for our classes."""
     model = inception_v3(weights=Inception_V3_Weights.DEFAULT)
-    # remove the extra output that is only used during training
     model.aux_logits = False
     model.AuxLogits = None
 
